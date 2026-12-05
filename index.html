@@ -232,7 +232,8 @@
         .gallery { margin: 0; }
         .g-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #1b2d4a; }
         .g-frame [hidden] { display: none !important; }
-        .g-dots { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: center; padding: 0 4px; border-radius: 999px; background: rgba(27,45,74,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 2; }
+        .g-cap { margin: 12px 4px 0; min-height: 1.45em; font-size: 15px; line-height: 1.45; color: var(--muted); text-align: center; }
+        .g-dots { display: flex; align-items: center; width: max-content; max-width: 100%; margin: 10px auto 0; padding: 0 4px; border-radius: 999px; background: #1b2d4a; }
         .g-dot { position: relative; width: 26px; height: 26px; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; -webkit-tap-highlight-color: transparent; }
         .g-dot::before { content: ""; width: 9px; height: 9px; border-radius: 999px; background: rgba(255,255,255,.6); transition: background .2s, width .2s; }
         .g-dot:hover::before { background: rgba(255,255,255,.9); }
@@ -242,7 +243,9 @@
         .g-frame video, .g-frame img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
         .g-frame img { object-fit: contain; background: transparent; }
         .g-bg { position: absolute; inset: -40px; background-size: cover; background-position: center; filter: blur(24px) brightness(.8) saturate(1.1); }
+        @media (max-width: 1199px) { .g-cap { min-height: 2.9em; } }
         @media (max-width: 900px) { .research-top { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+        @media (max-width: 340px) { .g-cap { min-height: 4.35em; } }
     </style>
 </head>
 <body>
@@ -302,20 +305,22 @@
             </div>
             <figure class="gallery" id="gallery">
                 <div class="g-frame">
-                    <video id="gVideo" src="media/testbed-video.mp4" poster="media/testbed-video-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="Testbed video"></video>
+                    <video id="gVideo" src="media/testbed-video.mp4" poster="media/testbed-video-poster.jpg" autoplay muted playsinline preload="metadata" aria-label="Research overview video"></video>
                     <div class="g-bg" id="gBg" aria-hidden="true" hidden></div>
                     <img id="gImage" alt="Testbed photo" hidden>
-                    <div class="g-dots" role="group" aria-label="Choose video or photo">
-                        <button type="button" class="g-dot active" data-type="video" aria-label="Video" aria-pressed="true"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/testbed-drive.jpg" data-alt="Testbed vehicle driving through the mini-city" aria-label="Photo 1: Testbed vehicle driving through the mini-city" aria-pressed="false"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/testbed-1.jpg" data-alt="Testbed vehicle with its sensors labelled" aria-label="Photo 2: Testbed vehicle with its sensors labelled" aria-pressed="false"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/testbed-2.jpg" data-alt="Small-scale autonomous vehicle" aria-label="Photo 3: Small-scale autonomous vehicle" aria-pressed="false"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/roboracer.jpg" data-alt="RoboRacer vehicle with LiDAR and onboard computer" aria-label="Photo 4: RoboRacer vehicle with LiDAR and onboard computer" aria-pressed="false"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/testbed-4.jpg" data-alt="Traffic sign detection from the vehicle camera" aria-label="Photo 5: Traffic sign detection from the vehicle camera" aria-pressed="false"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/testbed-5.jpg" data-alt="Simulation views of the testbed" aria-label="Photo 6: Simulation views of the testbed" aria-pressed="false"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/testbed-6.jpg" data-alt="LiDAR map of the IIT Bombay campus from the autonomous buggy" aria-label="Photo 7: LiDAR map of the IIT Bombay campus from the autonomous buggy" aria-pressed="false"></button>
-                        <button type="button" class="g-dot" data-type="image" data-src="media/testbed-buggy.jpg" data-alt="Autonomous campus buggy by UMIC SEDRICA on the IIT Bombay campus" aria-label="Photo 8: Autonomous campus buggy by UMIC SEDRICA on the IIT Bombay campus" aria-pressed="false"></button>
-                    </div>
+                </div>
+                <figcaption class="g-cap" id="gCap" aria-live="polite">Research overview across simulation, small scale and full scale.</figcaption>
+                <div class="g-dots" role="group" aria-label="Choose video or photo">
+                    <button type="button" class="g-dot active" data-type="video" data-caption="Research overview across simulation, small scale and full scale." aria-label="Video" aria-pressed="true"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/vehicle-labelled.jpg" data-alt="Testbed vehicle with its sensors labelled" data-caption="The 1:14 scale vehicle with its sensors." aria-label="Photo 1: Testbed vehicle with its sensors labelled" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/roboracer-wide.jpg" data-alt="RoboRacer vehicle with LiDAR and onboard computer" data-caption="RoboRacer vehicle with LiDAR and onboard computer." aria-label="Photo 2: RoboRacer vehicle with LiDAR and onboard computer" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/perception.jpg" data-alt="Traffic sign detection from the vehicle camera beside a top view of the vehicle" data-caption="Traffic sign detection from the vehicle camera." aria-label="Photo 3: Traffic sign detection from the vehicle camera beside a top view of the vehicle" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/localisation.jpg" data-alt="Overhead camera view locating vehicles by their AprilTags beside the vehicle camera view with visual odometry features" data-caption="Global localisation by AprilTags and local by visual odometry." aria-label="Photo 4: Overhead camera view locating vehicles by their AprilTags beside the vehicle camera view with visual odometry features" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/obstacle-detection.jpg" data-alt="LiDAR scan of an obstacle beside a photo of the vehicle facing a blue bin" data-caption="LiDAR obstacle detection: an object 0.45 m ahead and 0.13 m wide." aria-label="Photo 5: LiDAR scan of an obstacle beside a photo of the vehicle facing a blue bin" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/cosim-detection.jpg" data-alt="Two physical vehicles on the testbed beside the simulation where simulated vehicles are detected" data-caption="Simulated obstacles detected alongside a second physical vehicle." aria-label="Photo 6: Two physical vehicles on the testbed beside the simulation where simulated vehicles are detected" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/testbed-drive.jpg" data-alt="Testbed vehicle driving through the mini-city" data-caption="A testbed vehicle driving through the mini-city." aria-label="Photo 7: Testbed vehicle driving through the mini-city" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/testbed-6.jpg" data-alt="LiDAR map of the IIT Bombay campus from the autonomous buggy" data-caption="LiDAR map of the IIT Bombay campus from the autonomous buggy." aria-label="Photo 8: LiDAR map of the IIT Bombay campus from the autonomous buggy" aria-pressed="false"></button>
+                    <button type="button" class="g-dot" data-type="image" data-src="media/buggy-wide.jpg" data-alt="Autonomous campus buggy on the IIT Bombay campus" data-caption="Autonomous campus buggy at IIT Bombay." aria-label="Photo 9: Autonomous campus buggy on the IIT Bombay campus" aria-pressed="false"></button>
                 </div>
             </figure>
         </div>
@@ -567,6 +572,7 @@
         const video = document.getElementById('gVideo');
         const image = document.getElementById('gImage');
         const bgFill = document.getElementById('gBg');
+        const cap = document.getElementById('gCap');
         const dots = [...document.querySelectorAll('.g-dot')];
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let current = 0, timer = null;
@@ -576,6 +582,7 @@
             clearTimeout(timer);
             dots.forEach((d, k) => { d.classList.toggle('active', k === current); d.setAttribute('aria-pressed', k === current); });
             const d = dots[current];
+            cap.textContent = d.dataset.caption || d.dataset.alt || '';
             if (d.dataset.type === 'video') {
                 image.hidden = true; bgFill.hidden = true; video.hidden = false;
                 video.currentTime = 0;
